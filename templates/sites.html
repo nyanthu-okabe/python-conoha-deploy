@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <section id="sites">
+        <strong>{{ t.sites_about_me }}</strong>
+        <div>
+            <a href="https://github.com/nyanthu-okabe" target="_blank" rel="noopener">
+                {{ t.sites_github }}
+            </a>
+        </div>
+
+        <strong>{{ t.sites_large_projects }}</strong>
+        <div>
+            <a href="#!"> {{ t.sites_thread_closed }} </a>
+        </div>
+
+        <strong>{{ t.sites_medium_projects }}</strong>
+        <div>
+            <a href="https://g.nyanthu.com" target="_blank" rel="noopener">
+                {{ t.sites_netgames }}
+            </a>
+        </div>
+        <div>
+            <a href="https://nyanthubot.nyanthu.com" target="_blank" rel="noopener">
+                {{ t.sites_bot }}
+            </a>
+        </div>
+        <div>
+            <a href="https://u.nyanthu.com" target="_blank" rel="noopener">
+                {{ t.sites_utility }}
+            </a>
+        </div>
+    </section>
+{% endblock content %}

@@ -1,0 +1,42 @@
+[
+  {
+    "title": "README",
+    "comments": [
+      {
+        "name": "nyanchu-thread",
+        "comment": "README\n> by admin of nyanchu\n"
+      },
+      {
+        "name": "nyanchu-thread",
+        "comment": "Please do adhere to policy"
+      }
+    ]
+  },
+  {
+    "title": "docs",
+    "comments": [
+      {
+        "name": "NyanthuAdmin",
+        "comment": "by Nyanthu\n=> [lock thread]"
+      }
+    ]
+  },
+  {
+    "title": "FreeThread",
+    "comments": [
+      {
+        "name": "NyanthuAdmin",
+        "comment": "Free to comment"
+      },
+      {
+        "name": "NyanthuAdmin",
+        "comment": ".\n>"
+      },
+      {
+        "name": "NyanthuAdmin",
+        "comment": "> h"
+      }
+    ]
+  }
+]
+

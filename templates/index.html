@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="content-wrapper">
+        <h1>Welcome to Nyanthu!</h1>
+        <p>This is the homepage content. It will be replaced by the translated content from the original project.</p>
+        <p>Current Language: {{ g.lang }}</p>
+        <p>Translation example: {{ g.t.description }}</p>
+    </div>
+{% endblock content %}

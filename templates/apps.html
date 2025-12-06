@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <section id="apps">
+        <p>{{ t.apps_tool_title }}</p>
+        <p>{{ t.apps_jvm_req }}</p>
+        <p>{{ t.apps_os_support }}</p>
+        <pre>
+            <code class="language-bash">curl https://www.nyanthu.com/pkgm.sh | sh</code>
+        </pre>
+        <p>
+            <strong>{{ t.apps_description_title }}</strong> {{ t.apps_description_content }}
+        </p>
+    </section>
+{% endblock content %}

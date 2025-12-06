@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <section id="policy">
+      <h2>{{ t.policy_title }}</h2>
+
+      <p><strong>{{ t.policy_last_updated }}</strong> October 2025</p>
+
+      <p>
+        {{ t.policy_intro_paragraph|safe }}
+      </p>
+
+      <h3>{{ t.policy_h3_privacy }}</h3>
+
+      <p>
+        {{ t.policy_privacy_p1 }}
+      </p>
+
+      <p>
+        {{ t.policy_privacy_p2 }}
+      </p>
+
+      <p>
+        {{ t.policy_privacy_p3|safe }}
+        <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">
+          {{ t.policy_privacy_cloudflare_link }}
+        </a>
+        .
+      </p>
+
+      <p>
+        {{ t.policy_privacy_p4 }}
+      </p>
+
+      <h3>{{ t.policy_h3_data_collection }}</h3>
+
+      <p>
+        {{ t.policy_data_collection_p1 }}
+      </p>
+
+      <h3>{{ t.policy_h3_terms_of_use }}</h3>
+
+      <p>
+        {{ t.policy_terms_of_use_p1 }}
+      </p>
+
+      <p>
+        {{ t.policy_terms_of_use_p2 }}
+      </p>
+
+      <h3>{{ t.policy_h3_disclaimer }}</h3>
+
+      <p>
+        {{ t.policy_disclaimer_p1 }}
+      </p>
+
+      <h3>{{ t.policy_h3_updates_to_policy }}</h3>
+
+      <p>
+        {{ t.policy_updates_to_policy_p1 }}
+      </p>
+
+      <h3>{{ t.policy_h3_contact }}</h3>
+
+      <p>
+        {{ t.policy_contact_p1 }}
+        <br />
+        <a href="mailto:contact@nyanthu.com">contact@nyanthu.com</a>
+      </p>
+    </section>
+{% endblock content %}

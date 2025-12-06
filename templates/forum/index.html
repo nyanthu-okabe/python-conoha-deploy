@@ -1,0 +1,20 @@
+{% extends "forum/base.html" %} {% block title %}NThread - Top{% endblock %} {% block
+content %}
+<div class="container">
+    <section class="hero">
+        <canvas id="cobe"></canvas>
+        <h1 style="color: #333333">快適さと速さを最大化</h1>
+        <p style="color: #555555">
+            クライアントのスペックがどんなに低くても、高速で優れたユーザビリティを
+        </p>
+        <a href="/demo" class="btn"> デモを見る </a>
+        <a href="mailto:contact@nyanthu.com" class="btn2"> コンタクト </a>
+    </section>
+    <div class="thread-list">
+        <h2>Board</h2>
+        <h3>API</h3>
+        <pre><code class="language-bash">curl https://{{ request.host }}/api/forum/thread/${threadId}</code></pre>
+        <p>threadのidからコメントを取得する</p>
+    </div>
+</div>
+{% endblock %} {% block scripts %} {% endblock %}

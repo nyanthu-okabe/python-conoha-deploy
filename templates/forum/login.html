@@ -1,0 +1,20 @@
+{% extends "forum/base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <h1>Login</h1>
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+        <form method="post" action="{{ url_for('forum_login') }}">
+            <input type="text" name="username" placeholder="Username" required><br>
+            <input type="password" name="password" placeholder="Password" required><br>
+            <input type="submit" value="Login">
+        </form>
+        <p>Don't have an account? <a href="{{ url_for('forum_register') }}">Register here</a>.</p>
+        <br>
+        <a href="{{ url_for('forum_index') }}">Back to Board</a>
+    </div>
+{% endblock %}

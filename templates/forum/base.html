@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{% block title %}掲示板{% endblock %}</title>
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='style.css') }}"
+        />
+        <link
+            rel="icon"
+            type="image/png"
+            href="{{ url_for('static', filename='favicon2.png') }}"
+        />
+        <link
+            href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"
+            rel="stylesheet"
+        />
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+        <script src="{{ url_for('static', filename='v2.js') }}"></script>
+    </head>
+    <body>
+        <header class="navbar">
+            <div class="nav-inner">
+                <a href="/forum/" class="nav-title"
+                    ><div class="nav-left">
+                        <img
+                            src="/static/favicon2.png"
+                            class="nav-logo-img"
+                            alt="Logo"
+                        />NyanthuNet
+                    </div></a
+                >
+                <nav class="nav-links">
+                    <a href="{{ url_for('forum_index') }}">Home</a
+                    ><a href="{{ url_for('forum_board') }}">Board</a
+                    ><a href="{{ url_for('forum_register') }}">Register</a
+                    ><a href="{{ url_for('forum_login') }}">Login</a
+                    ><a href="/forum/thread/1">Docs</a
+                    ><a href="/en/policy">Policy</a>
+                </nav>
+            </div>
+        </header>
+        <main>
+            <br /><br />
+            {% with messages = get_flashed_messages(with_categories=true) %} {%
+            if messages %}
+            <ul class="flashes">
+                {% for category, message in messages %}
+                <li class="{{ category }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %} {% endwith %} {% block content %}{% endblock %}
+        </main>
+        {% block scripts %}{% endblock %}
+    </body>
+</html>

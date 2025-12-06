@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <section id="docs">
+        <details>
+            <summary>{{ t.docs_admin_summary }}</summary>
+            <p style="color: gray;">
+                <strong style="color: black;">{{ t.docs_admin_name }}</strong> - {{ t.docs_admin_role }}
+            </p>
+            <p>{{ t.docs_admin_dev }}</p>
+        </details>
+
+        <details>
+            <summary>{{ t.docs_snapshot_summary }}</summary>
+            <p>1.01v - NyanthuGame</p>
+            <img src="{{ url_for('static', filename='app_sc.png') }}" style="height: 200px; width: auto;" />
+        </details>
+        <details>
+            <summary>{{ t.docs_pkgm_summary }}</summary>
+            <p>
+                {{ t.docs_pkgm_desc }}
+                <code>curl https://www.nyanthu.com/pkgm.sh | sh</code>
+            </p>
+        </details>
+        <details>
+            <summary>{{ t.docs_about_studio_summary }}</summary>
+            <div style="display: flex;">
+                <img src="{{ url_for('static', filename='favicon2.png') }}" style="height: 100px; width: auto;" />
+                <p>
+                    <strong>{{ t.docs_studio_name }}</strong>
+                    <br />
+
+                    <a href="mailto:nyanthu@email.com">nyanthu@email.com</a>
+                    <br />
+                    <a href="https://discord.gg/yG7sVGdgUX">Discord</a>
+                    <br />
+                    <a href="https://nyanthubot.nyanthu.com">{{ t.docs_studio_bot_link }}</a>
+                </p>
+            </div>
+            <p>{{ t.docs_studio_desc }}</p>
+        </details>
+    </section>
+{% endblock content %}

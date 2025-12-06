@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <section id="demo">
+        <style>
+            {% raw %}
+            h2 {
+                cursor: url({{ url_for('static', filename='pointer.png') }}) 16 16, auto;
+            }
+            {% endraw %}
+        </style>
+        <p>
+            <em>"{{ t.demo_quote }}"</em>
+        </p>
+
+        <iframe
+            src="https://turbowarp.org/1237585767/embed?ui=false&autostart=true"
+            width="482"
+            height="412"
+            allowFullScreen
+            style="color-scheme: auto;"
+            title="{{ t.demo_iframe_title }}"
+        ></iframe>
+
+        <p>ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+    </section>
+{% endblock content %}

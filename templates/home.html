@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <section id="home">
+        <section class="hero">
+            <canvas id="cobe"></canvas>
+            <h1 style="color: #333333">{{ t.home_hero_title }}</h1>
+            <p style="color: #555555">{{ t.home_hero_subtitle }}</p>
+            <a href="{{ url_for('lang_prefixed_route', lang_code=g.lang, subpath='demo') }}" class="btn">
+                {{ t.home_view_demo }}
+            </a>
+            <a href="mailto:contact@nyanthu.com" class="btn2">
+                {{ t.home_contact_btn }}
+            </a>
+        </section>
+        <p>
+            <em>"{{ t.home_quote }}"</em>
+        </p>
+        <p>
+            {{ t.home_contact_label }} <a href="mailto:contact@nyanthu.com">contact@nyanthu.com</a>
+        </p>
+        <p>
+            {{ t.home_form_label }} <a href="https://padlet.com/nyanthu/submission-request/axj8lJ0NEWbgYo">{{ t.home_form_link_text }}</a>
+        </p>
+        <p>{{ t.home_dev_desc }}</p>
+        <p>
+            <strong>{{ t.home_terms_title }}</strong>
+            {{ t.home_terms_content }}
+        </p>
+        <pre>
+            <code class="language-bash">curl https://www.nyanthu.com/pkgm.sh | sh</code>
+        </pre>
+    </section>
+{% endblock content %}

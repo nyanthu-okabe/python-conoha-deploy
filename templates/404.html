@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div role="main">
+      <section id="not-found">
+        <h2>{{ t.notfound_title }}</h2>
+        <p>{{ t.notfound_message }}</p>
+        <p>
+          <a href="{{ url_for('root_index') }}">{{ t.notfound_return_home }}</a>
+        </p>
+      </section>
+    </div>
+{% endblock content %}

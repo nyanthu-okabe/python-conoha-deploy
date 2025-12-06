@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="{{ lang }}">
+    <head>
+        <title>{{ t.title }}</title>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="keywords" content="{{ t.keywords }}" />
+        <meta property="og:title" content="{{ t.og_title }}" />
+        <meta property="og:description" content="{{ t.og_description }}" />
+        <meta property="og:type" content="website" />
+        <meta
+            property="og:url"
+            content="https://www.nyanthu.com{{ langPrefix }}"
+        />
+        <meta
+            property="og:image"
+            content="{{ url_for('static', filename='favicon2.png') }}"
+        />
+        <meta
+            property="og:locale"
+            content="{{ 'ja_JP' if lang == 'ja' else 'en_US' }}"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="{{ t.twitter_title }}" />
+        <meta
+            name="twitter:description"
+            content="{{ t.twitter_description }}"
+        />
+        <meta
+            name="twitter:image"
+            content="{{ url_for('static', filename='favicon2.png') }}"
+        />
+        <link rel="canonical" href="https://www.nyanthu.com{{ langPrefix }}" />
+        <link
+            rel="icon"
+            type="image/png"
+            href="{{ url_for('static', filename='favicon2.png') }}?v=2"
+        />
+        <link
+            rel="apple-touch-icon"
+            sizes="180x180"
+            href="{{ url_for('static', filename='favicon2.png') }}?v=2"
+        />
+        <meta name="description" content="{{ t.description }}" />
+
+        {# Prism CSS for syntax highlighting #}
+        <link
+            href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"
+            rel="stylesheet"
+        />
+        {# Prism JS #}
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+        {# Prism copy to clipboard plugin #}
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        {# Prism bash language component #}
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+        {# The main stylesheet for the application. #}
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='static-assets/base.css') }}"
+        />
+    </head>
+
+    <body>
+        {# The loading indicator for client-side navigation. #}
+        <div class="loading-indicator"></div>
+        <header class="navbar">
+            <div class="nav-inner">
+                <a href="{{ langPrefix }}/" class="nav-title">
+                    <div class="nav-left">
+                        <img
+                            src="{{ url_for('static', filename='favicon2.png') }}"
+                            class="nav-logo-img"
+                            alt="Logo"
+                        />
+                        Nyanthu
+                    </div>
+                </a>
+                <nav class="nav-links">
+                    {# Dynamically generate the navigation links from the
+                    configuration. #} {% for item in nav %}
+                    <a href="{{ langPrefix }}{{ item.path }}"
+                        >{{ t[item.name] }}</a
+                    >{% endfor %}<a href="/forum">Forum</a>
+                </nav>
+            </div>
+        </header>
+
+        <main id="content">{% block content %}{% endblock %}</main>
+
+        <footer>
+            <p>{{ t.copyright }}</p>
+        </footer>
+    </body>
+    {# The client-side navigation script. #}
+    <script
+        type="module"
+        src="{{ url_for('static', filename='static-assets/v2.js') }}"
+    ></script>
+</html>

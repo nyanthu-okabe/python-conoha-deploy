@@ -1,0 +1,18 @@
+{% extends "forum/base.html" %}
+
+{% block title %}{{ error_status }}{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <h2>Server Error</h2>
+        <p>
+            {{ error_status }} error occurred on the server.<br>
+            Please try again later.<br>
+            <br>
+            <strong>Error Code: {{ error_status }}<br>
+            Error Detail: {{ error_body }}</strong><br>
+            <br>
+            <a href="{{ url_for('forum_index') }}">Back to Board</a>
+        </p>
+    </div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "forum/base.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <h1>Register</h1>
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+        <form method="post" action="{{ url_for('forum_register') }}">
+            <input type="text" name="username" placeholder="Username" required><br>
+            <input type="password" name="password" placeholder="Password" required><br>
+            <p><input type="checkbox" required> I agree to the <a href="https://www.nyanthu.com/en/policy">Policy</a></p>
+            <input type="submit" value="Register">
+        </form>
+        <p>Already have an account? <a href="{{ url_for('forum_login') }}">Login here</a>.</p>
+        <br>
+        <a href="{{ url_for('forum_index') }}">Back to Board</a>
+    </div>
+{% endblock %}

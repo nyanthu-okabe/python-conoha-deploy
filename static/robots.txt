@@ -1,0 +1,12 @@
+# robots.txt for Nyanthu GitHub Pages
+
+User-agent: *
+# 全ページクロール許可
+Allow: /
+
+# サブディレクトリや SPA 用の設定
+# GitHub Pages では存在しないURLは 404.html へリダイレクトされるため、
+# 特別なDisallowは不要だが必要なら個別に追加可能
+
+# Sitemap指定（ある場合）
+Sitemap: https://www.nyanthu.com/sitemap.xml
